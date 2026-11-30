@@ -1,0 +1,16 @@
+# Start with: docker compose up
+# Then open http://localhost:3000
+# Works without a .env file. To turn AI on, copy .env.example to .env and add a real key.
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      # Values come from .env if it exists; otherwise they are empty and AI shows "key not set".
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-flash-latest}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-haiku-5-5}
+      ANTHROPIC_PHOTO_MODEL: ${ANTHROPIC_PHOTO_MODEL:-claude-sonnet-5-5}
+      RATE_LIMIT: ${RATE_LIMIT:-40}

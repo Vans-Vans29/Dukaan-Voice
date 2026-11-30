@@ -1,0 +1,14 @@
+{
+  "name": "dukaan-voice",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Voice-first bookkeeping and marketing assistant for Indian kirana stores",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "vercel dev"
+  }
+}
