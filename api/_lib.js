@@ -63,53 +63,70 @@ export async function callAI({ kind, system, content, tool, maxTokens = 1024 }) 
   const parts = typeof content === 'string' ? [{ type: 'text', text: content }] : content;
 
   if (p === 'gemini') {
-    const model = process.env.GEMINI_MODEL || 'gemini-flash-latest';
-    const req = (thinkingOff) => fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+    // Models to try, in order. If one is busy (429/500/503) or too slow, the next is tried.
+    const first = process.env.GEMINI_MODEL || 'gemini-flash-latest';
+    const models = [first, ...String(process.env.GEMINI_FALLBACK_MODELS || 'gemini-flash-lite-latest,gemini-flash-latest')
+      .split(',').map((m) => m.trim()).filter((m) => m && m !== first)];
+    const schema = toGemini(tool.input_schema);
+    const userParts = parts.map((x) => x.type === 'image'
+      ? { inlineData: { mimeType: x.media_type, data: x.data } }
+      : { text: x.text });
+    // Request variants, from fastest to most compatible. Gemini models differ in which
+    // settings they accept; on a 400 "invalid argument" the next variant is tried.
+    const variants = [
+      { thinkingOff: true, useSchema: true },
+      { thinkingOff: false, useSchema: true },
+      { thinkingOff: false, useSchema: false },
+    ];
+    const send = (model, v) => fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
       method: 'POST',
-      signal: AbortSignal.timeout(Number(process.env.AI_TIMEOUT_MS || 12000)),
+      signal: AbortSignal.timeout(Number(process.env.AI_TIMEOUT_MS || 9000)),
       headers: { 'content-type': 'application/json', 'x-goog-api-key': real(process.env.GEMINI_API_KEY) },
       body: JSON.stringify({
-        systemInstruction: { parts: [{ text: system }] },
-        contents: [{
-          role: 'user',
-          parts: parts.map((x) => x.type === 'image'
-            ? { inlineData: { mimeType: x.media_type, data: x.data } }
-            : { text: x.text }),
-        }],
+        systemInstruction: { parts: [{ text: v.useSchema ? system
+          : `${system}\n\nReply with ONLY a JSON object that matches this JSON schema, with no other text:\n${JSON.stringify(tool.input_schema)}` }] },
+        contents: [{ role: 'user', parts: userParts }],
         generationConfig: {
           responseMimeType: 'application/json',
-          responseSchema: toGemini(tool.input_schema),
+          ...(v.useSchema ? { responseSchema: schema } : {}),
           maxOutputTokens: maxTokens,
           temperature: 0.2,
-          // Skip the model's internal "thinking" step: much faster for short commands.
-          ...(thinkingOff ? { thinkingConfig: { thinkingBudget: 0 } } : {}),
+          ...(v.thinkingOff ? { thinkingConfig: { thinkingBudget: 0 } } : {}),
         },
       }),
     });
-    let r;
-    try {
-      r = await req(true);
-      // Some models don't accept the thinking setting; retry once without it.
-      if (r.status === 400) {
+    let lastErr;
+    for (const model of models) {
+      for (const v of variants) {
+        let r;
+        try {
+          r = await send(model, v);
+        } catch (e) {
+          if (e.name === 'TimeoutError' || e.name === 'AbortError') {
+            lastErr = Object.assign(new Error(`Gemini took too long to answer (${model})`), { status: 504 });
+            break; // too slow: try the next model
+          }
+          throw e;
+        }
+        if (r.ok) {
+          const d = await r.json();
+          const text = (d.candidates?.[0]?.content?.parts || []).filter((x) => !x.thought).map((x) => x.text || '').join('');
+          try {
+            return JSON.parse(text.replace(/```json|```/g, '').trim());
+          } catch {
+            lastErr = new Error(`Gemini returned no structured output (${model})`);
+            continue; // try a more compatible variant
+          }
+        }
         const t = await r.text();
-        if (/thinking/i.test(t)) r = await req(false);
-        else throw Object.assign(new Error(`Gemini API 400: ${t.slice(0, 300)}`), { status: 400 });
+        lastErr = Object.assign(new Error(`Gemini API ${r.status} (${model}): ${t.slice(0, 300)}`), { status: r.status });
+        console.error(lastErr.message);
+        if (r.status === 400) continue; // setting not accepted: try the next variant
+        if ([429, 500, 503].includes(r.status)) break; // busy: try the next model
+        throw lastErr; // 401/403/404: key or model problem, retrying won't help
       }
-    } catch (e) {
-      if (e.name === 'TimeoutError' || e.name === 'AbortError') throw Object.assign(new Error('Gemini took too long to answer'), { status: 504 });
-      throw e;
     }
-    if (!r.ok) {
-      const t = await r.text();
-      throw Object.assign(new Error(`Gemini API ${r.status}: ${t.slice(0, 300)}`), { status: r.status });
-    }
-    const d = await r.json();
-    const text = (d.candidates?.[0]?.content?.parts || []).filter((x) => !x.thought).map((x) => x.text || '').join('');
-    try {
-      return JSON.parse(text.replace(/```json|```/g, '').trim());
-    } catch {
-      throw new Error('Gemini returned no structured output');
-    }
+    throw lastErr || new Error('Gemini is busy. Try again in a minute.');
   }
 
   // Anthropic
