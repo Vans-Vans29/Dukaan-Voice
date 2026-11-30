@@ -41,6 +41,7 @@ a.wa{background:#1f7a4d;color:#fff;text-decoration:none;border-radius:20px;paddi
 .sw-c{width:58px;height:58px;border-radius:6px;display:grid;place-items:center;font-size:24px;font-weight:800;border:2px solid var(--bd)}
 .sw.on .sw-c{border:3px solid var(--ind)}.sw small{font-size:12px;color:var(--mut)}.sw.on small{color:var(--ink);font-weight:700}
 .acts{display:flex;flex-wrap:wrap;gap:8px}
+.seg{display:flex;gap:6px;margin:0 0 10px}.seg button{flex:1;padding:11px 8px;border-radius:10px;background:var(--card);border:1.5px solid var(--bd);font-weight:600}.seg button.on{background:var(--ind);color:#fff;border-color:var(--ind)}
 .btn{background:var(--ind);color:#fff;border-radius:10px;padding:10px 14px;font-weight:600;text-decoration:none;font-size:15px}.btn.s{background:var(--bd);color:var(--ink)}
 nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:2px;background:var(--card);border-top:1.5px solid var(--bd);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:6}
 nav button{flex:1;max-width:110px;background:none;border-radius:10px;padding:4px 2px;font-size:22px;line-height:1.2}nav small{display:block;font-size:11px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}nav .on{background:var(--acc)}nav .on small{color:var(--on)}
@@ -148,7 +149,17 @@ tFestive:'त्योहार|Festive|பண்டிகை|పండుగ|�
 tSale:'सेल|Sale|விற்பனை|సేల్|ಸೇಲ್|സെയിൽ|सेल|সেল|સેલ|ਸੇਲ',
 tFresh:'ताज़ा|Fresh|புதியது|తాజా|ತಾಜಾ|ഫ്രഷ്|ताजे|তাজা|તાજું|ਤਾਜ਼ਾ',
 tClassic:'दुकान|Shop sign|கடை|దుకాణం|ಅಂಗಡಿ|കട|दुकान|দোকান|દુકાન|ਦੁਕਾਨ',
-tMinimal:'सादा|Simple|எளிமை|సాదా|ಸರಳ|ലളിതം|साधे|সাধারণ|સાદું|ਸਾਦਾ'};
+tMinimal:'सादा|Simple|எளிமை|సాదా|ಸರಳ|ലളിതം|साधे|সাধারণ|સાદું|ਸਾਦਾ',
+stockIn:'माल आया|Stock in|வந்த சரக்கு|వచ్చిన సరుకు|ಬಂದ ಸರಕು|വന്ന സ്റ്റോക്ക്|आलेला माल|আসা মাল|આવેલો માલ|ਆਇਆ ਮਾਲ',
+soldOut:'बिका माल|Sold|விற்றவை|అమ్మినవి|ಮಾರಾಟವಾದವು|വിറ്റവ|विकलेला माल|বিক্রি হওয়া মাল|વેચાયેલો માલ|ਵਿਕਿਆ ਮਾਲ',
+photoBatch:'नए माल की फ़ोटो डालें|Add photo of a batch|வந்த சரக்கின் புகைப்படம் சேர்|వచ్చిన సరుకు ఫోటో జోడించండి|ಬಂದ ಸರಕಿನ ಫೋಟೋ ಸೇರಿಸಿ|വന്ന സ്റ്റോക്കിന്റെ ഫോട്ടോ ചേർക്കൂ|आलेल्या मालाचा फोटो जोडा|আসা মালের ছবি দিন|આવેલા માલનો ફોટો ઉમેરો|ਆਏ ਮਾਲ ਦੀ ਫੋਟੋ ਜੋੜੋ',
+photoInv:'बिक्री बिल की फ़ोटो डालें|Add photo of a sales invoice|விற்பனை பில் புகைப்படம் சேர்|అమ్మకపు బిల్లు ఫోటో జోడించండి|ಮಾರಾಟ ಬಿಲ್ ಫೋಟೋ ಸೇರಿಸಿ|വിൽപ്പന ബില്ലിന്റെ ഫോട്ടോ ചേർക്കൂ|विक्री बिलाचा फोटो जोडा|বিক্রির বিলের ছবি দিন|વેચાણ બિલનો ફોટો ઉમેરો|ਵਿਕਰੀ ਬਿੱਲ ਦੀ ਫੋਟੋ ਜੋੜੋ',
+inHint:'बोलें: “24 बिस्कुट आए, 20 दिन में एक्सपायरी”, या आए माल की फ़ोटो डालें|Say “Received 24 biscuits, expiry in 20 days”, or add a photo of the delivered batch|சொல்லுங்கள்: “24 பிஸ்கட் வந்தது”, அல்லது வந்த சரக்கின் புகைப்படம் சேருங்கள்|చెప్పండి: “24 బిస్కెట్లు వచ్చాయి”, లేదా వచ్చిన సరుకు ఫోటో జోడించండి|ಹೇಳಿ: “24 ಬಿಸ್ಕತ್ ಬಂತು”, ಅಥವಾ ಬಂದ ಸರಕಿನ ಫೋಟೋ ಸೇರಿಸಿ|പറയൂ: “24 ബിസ്കറ്റ് വന്നു”, അല്ലെങ്കിൽ വന്ന സ്റ്റോക്കിന്റെ ഫോട്ടോ ചേർക്കൂ|बोला: “24 बिस्किट आले”, किंवा आलेल्या मालाचा फोटो जोडा|বলুন: “24 বিস্কুট এসেছে”, বা আসা মালের ছবি দিন|બોલો: “24 બિસ્કિટ આવ્યા”, અથવા આવેલા માલનો ફોટો ઉમેરો|ਬੋਲੋ: “24 ਬਿਸਕੁਟ ਆਏ”, ਜਾਂ ਆਏ ਮਾਲ ਦੀ ਫੋਟੋ ਜੋੜੋ',
+outHint:'बोलें: “5 आटा बिका”, या बिक्री बिल की फ़ोटो डालें|Say “Sold 5 atta”, or add a photo of a sales invoice|சொல்லுங்கள்: “5 ஆட்டா விற்றது”, அல்லது விற்பனை பில் புகைப்படம் சேருங்கள்|చెప్పండి: “5 ఆటా అమ్మాను”, లేదా అమ్మకపు బిల్లు ఫోటో జోడించండి|ಹೇಳಿ: “5 ಆಟಾ ಮಾರಿದೆ”, ಅಥವಾ ಮಾರಾಟ ಬಿಲ್ ಫೋಟೋ ಸೇರಿಸಿ|പറയൂ: “5 ആട്ട വിറ്റു”, അല്ലെങ്കിൽ വിൽപ്പന ബില്ലിന്റെ ഫോട്ടോ ചേർക്കൂ|बोला: “5 आटा विकले”, किंवा विक्री बिलाचा फोटो जोडा|বলুন: “5 আটা বিক্রি”, বা বিক্রির বিলের ছবি দিন|બોલો: “5 લોટ વેચ્યો”, અથવા વેચાણ બિલનો ફોટો ઉમેરો|ਬੋਲੋ: “5 ਆਟਾ ਵਿਕਿਆ”, ਜਾਂ ਵਿਕਰੀ ਬਿੱਲ ਦੀ ਫੋਟੋ ਜੋੜੋ',
+recentIn:'हाल में आया माल|Recently received|சமீபத்தில் வந்தவை|ఇటీవల వచ్చినవి|ಇತ್ತೀಚೆಗೆ ಬಂದವು|അടുത്തിടെ വന്നവ|अलीकडे आलेला माल|সম্প্রতি এসেছে|તાજેતરમાં આવેલું|ਹਾਲ ਹੀ ਵਿੱਚ ਆਇਆ',
+recentOut:'हाल में बिका माल|Recently sold|சமீபத்தில் விற்றவை|ఇటీవల అమ్మినవి|ಇತ್ತೀಚೆಗೆ ಮಾರಿದವು|അടുത്തിടെ വിറ്റവ|अलीकडे विकलेला माल|সম্প্রতি বিক্রি|તાજેતરમાં વેચાયેલું|ਹਾਲ ਹੀ ਵਿੱਚ ਵਿਕਿਆ',
+allItems:'सारा स्टॉक|All items|அனைத்து பொருட்கள்|అన్ని వస్తువులు|ಎಲ್ಲಾ ವಸ್ತುಗಳು|എല്ലാ സാധനങ്ങളും|सर्व माल|সব জিনিস|બધો માલ|ਸਾਰਾ ਮਾਲ',
+returned:'लौटाया|returned|திருப்பிக் கொடுத்தார்|తిరిగి ఇచ్చారు|ವಾಪಸ್ ಕೊಟ್ಟರು|തിരിച്ചു തന്നു|परत केले|ফেরত দিয়েছেন|પાછા આપ્યા|ਵਾਪਸ ਕੀਤੇ'};
 const LG=[['hi','हिन्दी'],['en','English'],['ta','தமிழ்'],['te','తెలుగు'],['kn','ಕನ್ನಡ'],['ml','മലയാളം'],['mr','मराठी'],['bn','বাংলা'],['gu','ગુજરાતી'],['pa','ਪੰਜਾਬੀ']];
 const SL=LG.map(l=>l[0]+'-IN'),NM=['Hindi','English','Tamil','Telugu','Kannada','Malayalam','Marathi','Bengali','Gujarati','Punjabi'];
 const PM=['ऐप से कम दाम, वही सामान!','Same items, lower than the apps!','அதே பொருட்கள், ஆப்களை விடக் குறைந்த விலை!','అవే వస్తువులు, యాప్‌ల కంటే తక్కువ ధర!','ಅದೇ ಸಾಮಾನು, ಆ್ಯಪ್‌ಗಿಂತ ಕಡಿಮೆ ಬೆಲೆ!','അതേ സാധനങ്ങൾ, ആപ്പുകളേക്കാൾ കുറഞ്ഞ വില!','तेच सामान, ॲपपेक्षा कमी किमतीत!','একই জিনিস, অ্যাপের চেয়ে কম দামে!','એ જ સામાન, એપ કરતાં ઓછા ભાવે!','ਉਹੀ ਸਮਾਨ, ਐਪ ਤੋਂ ਘੱਟ ਭਾਅ!'];
@@ -169,10 +180,10 @@ if(!S)S={lang:1,set:0,shop:'Sharma Kirana',rem:null,
 cust:['Ramesh','Sunita','Imran','Lakshmi','Gurpreet','Arjun','Meena','Joseph','Ambasta'].map((n,i)=>({n,p:'9198765000'+(10+i)})),
 led:[['Ramesh',450,'atta, oil'],['Sunita',620,'dal, rice'],['Imran',180,'tea'],['Lakshmi',900,'groceries'],['Gurpreet',320,'sugar'],['Arjun',75,'soap'],['Ambasta',500,'groceries']].map(a=>({c:a[0],a:a[1],i:a[2],d:TD})),
 stock:[['Atta 5kg',12,10,2],['Sunflower oil 1L',6,8,1],['Toor dal',15,8,3],['Rice 5kg',9,6,4],['Sugar 1kg',20,10,1],['Tea 250g',7,6,6],['Biscuits',24,10,19],['Salt',18,8,2],['Soap',5,6,3],['Noodles',14,8,17]].map(a=>({n:a[0],q:a[1],t:a[2],d:a[3]})),log:[],per:'t',tx:[{k:'sale',m:'Cash',a:2400,d:TD},{k:'sale',m:'UPI',a:1850,d:TD},{k:'exp',a:600,note:'Electricity',d:TD},{k:'buy',a:3000,note:'Gupta',cr:1,d:TD}]};
-S.tx=S.tx||[];S.log=S.log||[];S.per=S.per||'t';S.pos=S.pos||null;S.sel=null;S.note=S.note||'';S.qa=S.qa||null;if(S.pos&&!TP[S.pos.t])S.pos.t='classic';
+S.tx=S.tx||[];S.log=S.log||[];S.stab=S.stab||'in';S.mv=S.mv||[{k:'in',n:'Atta 5kg',q:20,d:TD,src:'photo'},{k:'in',n:'Biscuits',q:24,d:TD,src:'voice',e:ad(12)},{k:'out',n:'Sugar 1kg',q:5,d:TD,src:'voice'},{k:'out',n:'Tea 250g',q:3,d:TD,src:'photo'}];S.per=S.per||'t';S.pos=S.pos||null;S.sel=null;S.note=S.note||'';S.qa=S.qa||null;if(S.pos&&!TP[S.pos.t])S.pos.t='classic';
 S.stock.forEach((s,i)=>{if(s.sold==null){const x=[[40,20,0],[30,20,0],[10,20,0],[12,20,0],[35,20,0],[8,20,0],[5,20,12],[6,20,0],[14,20,0],[3,20,40]][i]||[0,20,0];s.sold=x[0];s.sd=x[1];s.e=x[2]?ad(x[2]):''}});
 const save=()=>{try{localStorage.setItem('dv3',JSON.stringify(S))}catch(e){}};
-const $=i=>document.getElementById(i);let tb='home',AI=false,BUSY=false,SC=null;
+const $=i=>document.getElementById(i);let tb='home',AI=false,BUSY=false,SC=null,PH='';
 const U=k=>{const v=(U0[k]||k).split('|');return v[S.lang]||v[1]||k};
 const bal=n=>S.led.filter(e=>e.c==n).reduce((s,e)=>s+e.a,0);
 const wa=(p,m)=>`https://wa.me/${p||''}?text=${encodeURIComponent(m)}`;
@@ -192,7 +203,7 @@ const add=(o,k)=>{o.d=TD;(k=='tx'?S.tx:S.led).push(o);S.log.push(k)};
 function rep(){const t=S.tx.filter(e=>inP(e.d)),l=S.led.filter(e=>inP(e.d)),sm=(a,f)=>a.filter(f).reduce((s,e)=>s+Math.abs(e.a),0);const cash=sm(t,e=>e.k=='sale'&&e.m=='Cash'),upi=sm(t,e=>e.k=='sale'&&e.m=='UPI'),cr=sm(l,e=>e.a>0),pay=sm(l,e=>e.a<0),ex=sm(t,e=>e.k=='exp'),by=sm(t,e=>e.k=='buy');return{cash,upi,cr,pay,ex,by,s:cash+upi+cr,e:ex+by,t,l}}
 const h2=(l,a)=>a.some(w=>l.includes(w)),nm=l=>S.cust.find(c=>l.includes(c.n.toLowerCase())),dl=s=>{const r=(s.sold||0)/(s.sd||1);return r>0?s.q/r:999};
 function sug(){const more=[],less=[],off=[];S.stock.forEach(s=>{const d=dl(s),ex=s.e?Math.floor((new Date(s.e)-new Date(TD))/864e5):999;if(d<7)more.push([s.n,`${s.n}: ~${Math.max(1,Math.round(d))} ${U('daysLeft')}, ${U('buyMore')}`]);if(s.d>=14||d>60)less.push([s.n,`${s.n}: ${U('buyLess')}`]);if(ex<=45&&d>ex)off.push([s.n,ex])});return{more,less,off}}
-function ask(l){S.per=h2(l,['month','महीना'])?'m':h2(l,['week','हफ्ते'])?'w':'t';const r=rep(),c=nm(l),it=S.stock.find(s=>s.n.toLowerCase().split(' ').some(w=>w.length>2&&l.includes(w))),tot=S.cust.map(c=>[c.n,bal(c.n)]).sort((a,b)=>b[1]-a[1]),g=sug();
+function ask(l){S.per=h2(l,KW.month)?'m':h2(l,KW.week)?'w':'t';const r=rep(),c=nm(l),it=S.stock.find(s=>s.n.toLowerCase().split(' ').some(w=>w.length>2&&l.includes(w))),tot=S.cust.map(c=>[c.n,bal(c.n)]).sort((a,b)=>b[1]-a[1]),g=sug();
 if(h2(l,['low','running','slow','expire','expiry']))return`${U('buyMore')}: ${g.more.map(t=>t[0]).join(', ')||U('none')}. ${U('slow')}: ${g.less.map(t=>t[0]).join(', ')||U('none')}.`;
 if(h2(l,['sells','selling','best','popular']))return`${[...S.stock].sort((a,b)=>(b.sold||0)-(a.sold||0))[0].n} ↑`;
 if(c)return`${c.n}: ₹${bal(c.n)} ${U('pending')}.`;
@@ -209,15 +220,15 @@ const pct=x=>{const m=String(x).match(/(\d+)\s*(%|percent|प्रतिशत|
 function run(a,x){const A=Math.abs(+a.amount||0),Q=Math.abs(+a.qty||0),it=cx(a.items,60);
 switch(a.action){
 case'udhaar':{const c=cust(a.customer,a.identifier);if(!c||!A)return'';add({c:c.n,a:A,i:it},'led');tb='dues';return`${c.n}: ₹${A} ${S.lang==1?'udhaar':U('dues')}${it?', '+it:''}. ${U('balance')} ₹${bal(c.n)}.`}
-case'customer_payment':{const c=cust(a.customer);if(!c||!A)return'';add({c:c.n,a:-A,i:'payment'},'led');tb='dues';return`${c.n}: ${U('paid')} ₹${A}. ${U('balance')} ₹${bal(c.n)}.`}
+case'customer_payment':{const c=cust(a.customer);if(!c||!A)return'';add({c:c.n,a:-A,i:'payment'},'led');tb='dues';const b=bal(c.n);return`${c.n} ${U('returned')} ₹${A}. ${b<0?`Advance ₹${-b}`:`${U('balance')} ₹${b}`}.`}
 case'customer_purchase':{const c=cust(a.customer);if(!c||!A)return'';add({k:'sale',a:A,m:a.mode=='upi'?'UPI':'Cash'},'tx');const st=Math.min(Math.abs(+a.paid_toward_dues||0),Math.max(0,bal(c.n)));if(st)add({c:c.n,a:-st,i:'due settled'},'led');const b=bal(c.n);S.note=b>0?`${c.n}: ₹${b} ${U('pending')}. ${U('saySettle')}: “settle ${c.n}”`:'';tb='dues';return`${c.n}: ${U('purchase')} ₹${A}${st?`, ${U('settled')} ₹${st}`:''}. ${U('balance')} ₹${b}.`}
-case'settle':{const c=fc(a.customer);if(!c)return`${cl(a.customer)}: ${U('notFound')}.`;const b=Math.max(0,bal(c.n)),v=A?Math.min(A,b):b;if(v>0)add({c:c.n,a:-v,i:'due settled'},'led');tb='dues';return`${c.n}: ${U('settled')} ₹${v}. ${U('balance')} ₹${bal(c.n)}.`}
+case'settle':{const c=fc(a.customer);if(!c)return`${cl(a.customer)}: ${U('notFound')}.`;const b=Math.max(0,bal(c.n)),v=A?Math.min(A,b):b;if(v>0)add({c:c.n,a:-v,i:'due settled'},'led');tb='dues';const nb=bal(c.n);return v>0?`${c.n}: ${U('settled')} ₹${v}. ${U('balance')} ₹${Math.max(0,nb)}.`:`${c.n}: ₹0 ${U('pending')}.`}
 case'sale':{if(!A)return'';const m=a.mode=='upi'?'UPI':'Cash';add({k:'sale',a:A,m},'tx');tb='book';return`${U('sales')} (${m=='UPI'?'UPI':U('cash')}): ₹${A} ✓`}
 case'expense':{if(!A)return'';const c=['Rent','Electricity','Salary','Transport'].includes(a.category)?a.category:'Other';add({k:'exp',a:A,note:c},'tx');tb='book';return`${U('expenses')}: ${U(c)} ₹${A} ✓`}
 case'supplier_purchase':{if(!A)return'';const n=cx(a.supplier,30)||'Supplier';add({k:'buy',a:A,note:n,cr:a.on_credit?1:0},'tx');tb='book';return`${U('purchase')}: ${n} ₹${A}${a.on_credit?' ('+U('credit')+')':''} ✓`}
 case'supplier_payment':{if(!A)return'';const n=cx(a.supplier,30)||'Supplier';add({k:'sp',a:A,note:n},'tx');tb='book';return`${n}: ${U('paid')} ₹${A} ✓`}
-case'stock_in':{let s=itm(a.item);if(!Q)return'';if(!s){if(!cl(a.item))return'';s={n:cl(a.item),q:0,t:5,d:0,sold:0,sd:20,e:''};S.stock.push(s)}s.q+=Q;if(+a.expiry_days>0)s.e=ad(Math.round(+a.expiry_days));tb='stock';return`${s.n}: +${Q} → ${s.q}`}
-case'stock_sold':{const s=itm(a.item);if(!s)return`${cl(a.item)}: ${U('notFound')}.`;if(!Q)return'';s.q=Math.max(0,s.q-Q);s.d=0;s.sold=(s.sold||0)+Q;tb='stock';return`${s.n}: −${Q} → ${s.q}`}
+case'stock_in':{let s=itm(a.item);if(!Q)return'';if(!s){if(!cl(a.item))return'';s={n:cl(a.item),q:0,t:5,d:0,sold:0,sd:20,e:''};S.stock.push(s)}s.q+=Q;if(+a.expiry_days>0)s.e=ad(Math.round(+a.expiry_days));S.mv.push({k:'in',n:s.n,q:Q,d:TD,src:'voice',e:+a.expiry_days>0?s.e:''});S.stab='in';tb='stock';return`${s.n}: +${Q} → ${s.q}`}
+case'stock_sold':{const s=itm(a.item);if(!s)return`${cl(a.item)}: ${U('notFound')}.`;if(!Q)return'';s.q=Math.max(0,s.q-Q);s.d=0;s.sold=(s.sold||0)+Q;S.mv.push({k:'out',n:s.n,q:Q,d:TD,src:'voice'});S.stab='out';tb='stock';return`${s.n}: −${Q} → ${s.q}`}
 case'reorder':{tb='stock';const lo=S.stock.filter(s=>s.q<s.t).map(s=>s.n),sl=S.stock.filter(s=>s.d>=14).map(s=>s.n);return`${U('order')}: ${lo.join(', ')||U('none')}. ${U('notSelling')}: ${sl.join(', ')||U('none')}.`}
 case'remind':{S.rem=Math.abs(+a.min_amount||0);tb='dues';return`${U('remReady')} (> ₹${S.rem}).`}
 case'statement':{const c=fc(a.customer);if(!c)return`${cl(a.customer)}: ${U('notFound')}.`;S.stmt=c.n;tb='dues';return`${c.n} ✓`}
@@ -229,27 +240,72 @@ case'undo':{const k=S.log.pop();if(k)(k=='tx'?S.tx:S.led).pop();tb='book';return
 default:return cx(a.text,200)||U('notSure')}}
 
 /* Keyword mode: used when AI is off or unreachable */
-const D=()=>[U0.dues.split('|'),'udhaar','udhar','credit','उधार','बाकी'].flat(),O=()=>[U0.promo.split('|'),U0.off.split('|'),'offer','discount','%','percent','off','छूट','ऑफर','sale offer'].flat();
-function kw(x){const l=x.toLowerCase(),nums=(x.match(/\d+/g)||[]).map(Number),n=nums.length?nums[0]:null,h=a=>a.some(w=>l.includes(w.toLowerCase()));
+
+/* Keyword mode (no AI key): words for every intent in all 10 languages, plus romanised forms.
+   Order inside each list does not matter; matching is "contains". */
+const KW={
+pay:['paid','payment','received','returned','return','gave back','repaid','paid back','jama','jamaa','wapas','vapas','lautaya','lauta','chukaya','chukaye','chukae','mil gaye','thiruppi','tirigi','vapas','pherot','ferot','pacha','parat',
+ 'जमा','वापस','लौटाया','लौटा','लौटाए','चुकाया','चुकाए','चुका दिए','मिल गए','परत','फेडले','भरले',
+ 'திருப்பி','செலுத்தின','கட்டின','வரவு','తిరిగి','చెల్లించ','కట్టా','జమ','ವಾಪಸ್','ಹಿಂತಿರುಗಿಸಿ','ಪಾವತಿಸಿ','ಕಟ್ಟಿದ','ಜಮಾ','തിരിച്ചു','തിരികെ','അടച്ചു','ফেরত','শোধ','পরিশোধ','জমা','પાછા','પરત','ચૂકવ્યા','જમા','ਵਾਪਸ','ਮੋੜ','ਜਮ੍ਹਾ','ਚੁਕਾ'],
+payWeak:['diye','diya','de diye','de diya','gave','ichcharu','kottaru','koduthu',
+ 'दिए','दिया','दे दिए','दे दिया','दिले','கொடுத்தா','ఇచ్చా','ಕೊಟ್ಟ','തന്നു','കൊടുത്തു','দিয়েছে','দিল','આપ્યા','ਦਿੱਤੇ','ਦੇ ਦਿੱਤੇ'],
+udhaar:['udhaar','udhar','udhari','credit','khata','baki','baaki','kadan','baakee','saala',
+ 'उधार','उधारी','बाकी','खाते में','கடன்','బాకీ','అప్పు','ఖాతా','ಸಾಲ','ಬಾಕಿ','ಉದ್ರಿ','കടം','പറ്റ്','বাকি','ধার','ઉધાર','ઉધારી','ਉਧਾਰ','ਉਧਾਰੀ'],
+settle:['settle','clear','chukta','chukata','saaf','poora hisaab','pura hisaab','poora hisab','pura hisab','full payment','all dues',
+ 'निपटा','चुकता','साफ','पूरा हिसाब','पूर्ण हिशोब','चुकते','முழுவதும்','கணக்கு முடி','మొత్తం చెల్లి','లెక్క క్లియర్','ಪೂರ್ತಿ','ಚುಕ್ತಾ','മുഴുവൻ','തീർത്തു','সব শোধ','পুরো','પૂરું','ચૂકતે','ਪੂਰਾ','ਚੁਕਤਾ'],
+buy:['kharida','khareeda','bought','purchase','samaan','saamaan','saman','maal','liya','liye','took',
+ 'खरीदा','सामान','माल','लिया','लिए','घेतले','வாங்கின','சாமான்','కొన్నా','సామాను','ಖರೀದಿಸಿ','ತೆಗೆದುಕೊಂಡ','വാങ്ങി','কিনেছে','নিয়েছে','ખરીદ્યું','લીધું','ਖਰੀਦਿਆ','ਲਿਆ'],
+supplier:['supplier','wholesaler','dealer','सप्लायर','थोक','घाऊक','மொத்த','டீலர்','హోల్‌సేల్','ಸಗಟು','മൊത്ത','পাইকার','જથ્થાબંધ','ਥੋਕ'],
+sale:['sale','sales','sold','bikri','becha','bika','vikri',
+ 'बिक्री','बिका','बिके','बेचा','विक्री','विकले','விற்பனை','விற்ற','అమ్మకం','అమ్మా','ಮಾರಾಟ','ಮಾರಿದ','വിൽപ്പന','വിറ്റു','বিক্রি','વેચાણ','વેચ્યું','ਵਿਕਰੀ','ਵੇਚਿਆ'],
+upi:['upi','gpay','google pay','phonepe','paytm','online','यूपीआई','ஆன்லைன்'],
+expense:['expense','spent','kharcha','kharch','खर्च','செலவு','ఖర్చు','ಖರ್ಚು','ചെലവ്','খরচ','ખર્ચ','ਖਰਚ'],
+rent:['rent','kiraya','किराया','भाडे','வாடகை','అద్దె','ಬಾಡಿಗೆ','വാടക','ভাড়া','ભાડું','ਕਿਰਾਇਆ'],
+elec:['electricity','bijli','current','light bill','बिजली','वीज','மின்சாரம்','கரண்ட்','కరెంటు','ಕರೆಂಟ್','ವಿದ್ಯುತ್','കറന്റ്','വൈദ്യുതി','বিদ্যুৎ','কারেন্ট','વીજળી','લાઇટ','ਬਿਜਲੀ'],
+salary:['salary','tankhwah','vetan','pagar','वेतन','तनख्वाह','पगार','சம்பளம்','జీతం','ಸಂಬಳ','ശമ്പളം','বেতন','પગાર','ਤਨਖਾਹ'],
+transport:['transport','bhada','gaadi','ढुलाई','गाड़ी भाड़ा','வண்டி','రవాణా','ಸಾಗಣೆ','ഗതാഗതം','পরিবহন','પરિવહન','ਢੋਆ'],
+came:['received','came','arrived','delivered','aaya','aaye','mila','aala','vandhadhu','vachindi',
+ 'आया','आए','मिला','आला','आले','வந்தது','வந்த','వచ్చింది','వచ్చా','ಬಂತು','ಬಂದ','വന്നു','এসেছে','এল','આવ્યો','આવ્યા','ਆਇਆ','ਆਏ'],
+remind:['remind','reminder','yaad','याद','आठवण','நினைவூட்டு','గుర్తు','ನೆನಪಿಸು','ഓർമ്മിപ്പിക്കൂ','মনে করাও','মনে করিয়ে','યાદ','ਯਾਦ'],
+reorder:['what should i order','order today','what to order','kya mangana','kya mangwana','mangwana','मँगा','मंगा','काय मागव','என்ன ஆர்டர்','ఏమి ఆర్డర్','ಏನು ಆರ್ಡರ್','എന്ത് ഓർഡർ','কী অর্ডার','શું મંગાવ','ਕੀ ਮੰਗਵਾ'],
+report:['summary','report','profit','hisab','hisaab','munafa','हिसाब','मुनाफा','मुनाफ़ा','हिशोब','नफा','கணக்கு','லாபம்','లెక్క','లాభం','ಲೆಕ್ಕ','ಲಾಭ','കണക്ക്','ലാഭം','হিসাব','লাভ','હિસાબ','નફો','ਹਿਸਾਬ','ਮੁਨਾਫ਼ਾ'],
+month:['month','mahina','महीना','महिना','மாத','నెల','ತಿಂಗಳ','മാസ','মাস','મહિન','ਮਹੀਨ'],
+week:['week','hafta','हफ्ते','हफ़्ते','आठवड','வாரம்','వారం','ವಾರ','ആഴ്ച','সপ্তাহ','અઠવાડ','ਹਫ਼ਤ'],
+undo:['undo','cancel last','delete last','galat','हटाओ','रद्द','गलत','நீக்கு','తొలగించు','ರದ್ದು','റദ്ദാക്കൂ','বাতিল','રદ','ਰੱਦ'],
+statement:['statement','account','स्टेटमेंट','खाता दिखा','கணக்கு அறிக்கை','స్టేట్‌మెంట్','ಖಾತೆ ವಿವರ','സ്റ്റേറ്റ്മെന്റ്','হিসাবের বিবরণ','ખાતાવહી','ਖਾਤਾ'],
+greet:['wish','greet','happy','badhai','shubh','बधाई','शुभ','शुभेच्छा','வாழ்த்து','శుభాకాంక్ష','ಶುಭಾಶಯ','ആശംസ','শুভেচ্ছা','শুভ','શુભેચ્છા','શુભ','ਵਧਾਈ','ਸ਼ੁਭ'],
+offer:['offer','discount','%','percent','off','chhoot','chhut','छूट','ऑफर','सूट','தள்ளுபடி','சலுகை','తగ్గింపు','ఆఫర్','ರಿಯಾಯಿತಿ','ಆಫರ್','കിഴിവ്','ഓഫർ','ছাড়','অফার','છૂટ','ઓફર','ਛੋਟ','ਆਫਰ'],
+ask:['how much','how many','who ','which','what','kitna','kitne','kaun','?','कितना','कितने','कौन','किती','कोण','எவ்வளவு','யார்','ఎంత','ఎవరు','ಎಷ್ಟು','ಯಾರು','എത്ര','ആര്','কত','কে ','કેટલું','કોણ','ਕਿੰਨਾ','ਕੌਣ'],
+fresh:['fruit','vegetable','sabzi','sabji','dairy','doodh','milk','fresh','सब्ज़ी','सब्जी','दूध','फल','காய்கறி','பால்','కూరగాయ','పాలు','ತರಕಾರಿ','ಹಾಲು','പച്ചക്കറി','പാൽ','সবজি','দুধ','શાકભાજી','દૂધ','ਸਬਜ਼ੀ','ਦੁੱਧ']};
+/* Any Indic script -> Devanagari (same Unicode layout), then Devanagari -> Latin, so names like
+   ரமேஷ் / రమేష్ / ਰਮੇਸ਼ / रमेश all match "Ramesh". */
+const DV={'क':'k','ख':'kh','ग':'g','घ':'gh','ङ':'n','च':'ch','छ':'chh','ज':'j','झ':'jh','ञ':'n','ट':'t','ठ':'th','ड':'d','ढ':'dh','ण':'n','त':'t','थ':'th','द':'d','ध':'dh','न':'n','ऩ':'n','प':'p','फ':'ph','ब':'b','भ':'bh','म':'m','य':'y','र':'r','ऱ':'r','ल':'l','ळ':'l','ऴ':'zh','व':'v','श':'sh','ष':'sh','स':'s','ह':'h'},DM={'ा':'a','ि':'i','ी':'i','ु':'u','ू':'u','ृ':'ri','ॆ':'e','े':'e','ै':'ai','ॊ':'o','ो':'o','ौ':'au','ं':'n','ँ':'n','ः':'h'},DI={'अ':'a','आ':'a','इ':'i','ई':'i','उ':'u','ऊ':'u','ऎ':'e','ए':'e','ऐ':'ai','ऒ':'o','ओ':'o','औ':'au'};
+const toDev=t=>[...t].map(ch=>{const c=ch.codePointAt(0);return c>=0x0980&&c<=0x0D7F?String.fromCodePoint(c-(c&~0x7F)+0x0900):ch}).join('');
+function tl(t){t=toDev(t).replace(/स़/g,'श').replace(/ज़/g,'ज').replace(/ड़/g,'ड').replace(/फ़/g,'फ');let o='';const c=[...t];for(let i=0;i<c.length;i++){const ch=c[i],nx=c[i+1];if(DV[ch]){o+=DV[ch];if(nx&&(DM[nx]||nx=='्'))continue;const end=!nx||!/[\u0900-\u097F]/.test(nx);if(!end)o+='a'}else if(DM[ch])o+=DM[ch];else if(ch=='्'||ch=='़')continue;else if(DI[ch])o+=DI[ch];else o+=ch}return o}
+const dg=t=>t.replace(/[\u0900-\u0D7F]/g,ch=>{const k=ch.codePointAt(0)&0x7F;return k>=0x66&&k<=0x6F?String(k-0x66):ch});
+const D=()=>KW.udhaar;
+function kw(x){x=dg(x);const t1=tl(x),l=(x+' '+t1+' '+t1.replace(/ch/g,'s')).toLowerCase(),nums=(x.match(/\d+/g)||[]).map(Number),n=nums.length?nums[0]:null,h=a=>a.some(w=>l.includes(w.toLowerCase()));
 if(S.sel&&tb=='promo'&&S.pos&&!h(['cancel'])){S.pos[S.sel]=cx(x,120);S.sel=null;save();render();say(U('updated'),1);return}
-const item=S.stock.find(s=>s.n.toLowerCase().split(' ').some(w=>w.length>2&&l.includes(w))),C=()=>nm(l),SUP=['supplier','wholesaler','सप्लायर','थोक'];let a;
-if(h(['undo','cancel last','delete last','हटाओ','रद्द']))a={action:'undo'};
-else if(h(['remind','reminder','याद']))a={action:'remind',min_amount:n||0};
-else if(h(['what should','order today','मँगा','मंगा']))a={action:'reorder'};
-else if(h(['how much','how many','who ','which','what','kitna','kitne','कितना','कितने','कौन','?']))a={action:'answer',text:ask(l)};
-else if(n&&(C()||/\bne\b|ने/.test(l))&&h(['kharida','खरीदा','bought','purchase','samaan','सामान'])&&!h(SUP)){const cu=C();a={action:'customer_purchase',customer:cu?cu.n:x.split(/\s+ne\b|\s+ने/i)[0].trim().split(/\s+/).pop(),amount:n,paid_toward_dues:nums[1]&&h(['udhaar','udhar','उधार','settle','paid','diye','दिए','जमा','चुकाया'])?nums[1]:0}}
-else if(h(['settle','निपटा','चुकता'])&&C())a={action:'settle',customer:C().n,amount:n||0};
-else if(n&&(h(SUP)||h(['bought','purchase','खरीद']))){const sup=h(SUP),pd=sup&&h(['paid','pay','दिए','चुकाया']),sm=x.match(/(?:from|to|supplier|से)\s+(\p{L}+)/iu),nn=sm&&!/supplier|wholesaler/i.test(sm[1])?sm[1]:(sup?'Supplier':'Stock');a=pd?{action:'supplier_payment',supplier:nn,amount:n}:{action:'supplier_purchase',supplier:nn,amount:n,on_credit:sup||h(['credit','udhaar','उधार'])}}
-else if(n&&h(['expense','spent','kharcha','खर्च','rent','electricity','bijli','बिजली','किराया','salary','वेतन','transport']))a={action:'expense',amount:n,category:h(['rent','किराया'])?'Rent':h(['electricity','bijli','बिजली'])?'Electricity':h(['salary','वेतन'])?'Salary':h(['transport'])?'Transport':'Other'};
-else if(n&&C()&&h(['paid','payment','received','जमा','चुकाया','gave']))a={action:'customer_payment',customer:C().n,amount:n};
-else if(h(['statement','स्टेटमेंट'])&&C())a={action:'statement',customer:C().n};
-else if(h(['summary','report','profit','hisab','हिसाब','मुनाफा','week','month','महीना','हफ्ते']))a={action:'report',period:h(['month','महीना'])?'month':h(['week','हफ्ते'])?'week':'today'};
-else if(n&&item&&h(['received','came','add','आया','आए','मिला'])){const ex=l.match(/expir\w*\s+(?:in\s+)?(\d+)\s*(day|week|month)/);a={action:'stock_in',item:item.n,qty:n,expiry_days:ex?+ex[1]*(ex[2]=='day'?1:ex[2]=='week'?7:30):0}}
-else if(n&&item&&h(['sold','बिका','बिके','बेचा']))a={action:'stock_sold',item:item.n,qty:n};
-else if(n&&h(['sale','sales','sold','बिक्री','बिका'])&&!h(['%','off','discount','offer','percent','ऑफर']))a={action:'sale',amount:n,mode:h(['upi','gpay','phonepe','paytm','यूपीआई'])?'upi':'cash'};
-else if(n&&h(D())){const cu=C(),name=cu?cu.n:x.split(/\s+/)[0].replace(/[,.]/g,''),km=x.split(String(n))[0].split(/\s+/).slice(1).join(' ').replace(/\b(ji|from|of|near|ne)\b|जी/gi,'').replace(/[,.]/g,'').trim();let it=x.split(String(n)).slice(1).join('');D().forEach(w=>it=it.split(w).join('').split(w.toLowerCase()).join(''));it=it.replace(/^[\s,.-]+|[\s,.-]+$/g,'');a={action:'udhaar',customer:name,identifier:cu?'':km,amount:n,items:it}}
-else if(h(['wish','greet','happy','बधाई','शुभ'])){const f=FEST.find(w=>l.includes(w.toLowerCase()));a={action:'greeting',headline:f?`Happy ${f}!`:'',template:'festive'}}
-else if(h(O()))a={action:'offer',headline:x,template:/fruit|vegetable|sabzi|सब्ज़ी|सब्जी|dairy|doodh|दूध|fresh/i.test(x)?'fresh':'sale'};
+const item=S.stock.find(s=>s.n.toLowerCase().split(' ').some(w=>w.length>2&&l.includes(w))),lna=l.replace(/a/g,''),C=()=>nm(l)||S.cust.find(c=>{const k=c.n.toLowerCase().replace(/a/g,'');return k.length>=3&&lna.includes(k)});let a;
+const exm=l.match(/expir\w*\s+(?:in\s+)?(\d+)\s*(day|week|month)/);
+if(h(KW.undo))a={action:'undo'};
+else if(h(KW.remind))a={action:'remind',min_amount:n||0};
+else if(h(KW.reorder))a={action:'reorder'};
+else if(h(KW.ask)&&!(n&&C()&&h(KW.pay)))a={action:'answer',text:ask(l)};
+else if(n&&item&&h(KW.came)&&!C())a={action:'stock_in',item:item.n,qty:n,expiry_days:exm?+exm[1]*(exm[2]=='day'?1:exm[2]=='week'?7:30):0};
+else if(n&&item&&h(KW.sale)&&!C())a={action:'stock_sold',item:item.n,qty:n};
+else if(n&&C()&&h(KW.buy)&&!h(KW.supplier)&&!h(['udhaar pe','udhaar par','udhar pe','उधार पर','उधार पे'])){a={action:'customer_purchase',customer:C().n,amount:n,paid_toward_dues:nums[1]&&(h(KW.pay)||h(KW.payWeak)||h(KW.udhaar))?nums[1]:0}}
+else if(n&&!C()&&/\bne\b|ने/.test(l)&&h(KW.buy)&&!h(KW.supplier)){a={action:'customer_purchase',customer:x.split(/\s+ne\b|\s+ने/i)[0].trim().split(/\s+/).pop(),amount:n,paid_toward_dues:nums[1]&&(h(KW.pay)||h(KW.payWeak)||h(KW.udhaar))?nums[1]:0}}
+else if(h(KW.settle)&&C())a={action:'settle',customer:C().n,amount:n||0};
+else if(n&&C()&&(h(KW.pay)||(h(KW.payWeak)&&!h(KW.udhaar))))a={action:'customer_payment',customer:C().n,amount:n};
+else if(n&&(h(KW.supplier)||h(['bought','purchase','खरीद']))){const sup=h(KW.supplier),pd=sup&&h(['paid','pay',...KW.pay,...KW.payWeak]),sm=x.match(/(?:from|to|supplier|से)\s+(\p{L}+)/iu),nn=sm&&!/supplier|wholesaler/i.test(sm[1])?sm[1]:(sup?'Supplier':'Stock');a=pd?{action:'supplier_payment',supplier:nn,amount:n}:{action:'supplier_purchase',supplier:nn,amount:n,on_credit:sup||h(KW.udhaar)}}
+else if(n&&(h(KW.expense)||h(KW.rent)||h(KW.elec)||h(KW.salary)||h(KW.transport)))a={action:'expense',amount:n,category:h(KW.elec)?'Electricity':h(KW.salary)?'Salary':h(KW.transport)?'Transport':h(KW.rent)?'Rent':'Other'};
+else if(h(KW.statement)&&C())a={action:'statement',customer:C().n};
+else if(h(KW.report))a={action:'report',period:h(KW.month)?'month':h(KW.week)?'week':'today'};
+else if(n&&h(KW.sale)&&!h(KW.offer))a={action:'sale',amount:n,mode:h(KW.upi)?'upi':'cash'};
+else if(n&&h(KW.udhaar)){const cu=C(),name=cu?cu.n:x.split(/\s+/)[0].replace(/[,.]/g,''),km=x.split(String(n))[0].split(/\s+/).slice(1).join(' ').replace(/\b(ji|from|of|near|ne)\b|जी/gi,'').replace(/[,.]/g,'').trim();let it=x.split(String(n)).slice(1).join('');KW.udhaar.forEach(w=>it=it.split(w).join('').split(w.toLowerCase()).join(''));it=it.replace(/^[\s,.-]+|[\s,.-]+$/g,'');a={action:'udhaar',customer:name,identifier:cu?'':km,amount:n,items:it}}
+else if(h(KW.greet)){const f=FEST.find(w=>l.includes(w.toLowerCase()));a={action:'greeting',headline:f?`Happy ${f}!`:'',template:'festive'}}
+else if(h(KW.offer))a={action:'offer',headline:x,template:h(KW.fresh)?'fresh':'sale'};
 else a={action:'unknown'};
 S.stmt=null;S.note='';const m=run(a,x);save();render();say(m||U('notSure'),1)}
 
@@ -260,10 +316,10 @@ return{shop:S.shop,date:TD,poster_on_screen:S.pos?{headline:S.pos.h,design:S.pos
 async function go(x){x=(x||$('tx').value).trim();if(!x||BUSY)return;$('tx').value=x;
 if(!AI||(S.sel&&tb=='promo'&&S.pos))return kw(x);
 BUSY=true;$('go').disabled=true;say(U('understanding'));
-try{const r=await fetch('api/understand',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({text:x,lang:NM[S.lang],snapshot:snap()})});
-if(!r.ok)throw r.status;const d=await r.json(),acts=(d.actions||[]).slice(0,5);if(!acts.length)throw 0;
+try{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),15000);let r;try{r=await fetch('api/understand',{method:'POST',signal:ac.signal,headers:{'content-type':'application/json'},body:JSON.stringify({text:x,lang:NM[S.lang],snapshot:snap()})})}catch(err){window._aiErr='took too long';throw 0}finally{clearTimeout(tm)}
+if(!r.ok){try{const j=await r.json();window._aiErr=String(j.detail||j.message||j.error||r.status).slice(0,90)}catch(_){window._aiErr=String(r.status)}throw r.status}window._aiErr='';const d=await r.json(),acts=(d.actions||[]).slice(0,5);if(!acts.length)throw 0;
 S.stmt=null;S.note='';const m=acts.map(a=>run(a,x)).filter(Boolean);save();render();say(m.join(' ')||U('notSure'),1)}
-catch(e){kw(x);if(e==429)$('st').textContent='('+U('busy')+') '+$('st').textContent}
+catch(e){kw(x);console.warn('AI error',e,window._aiErr||'');$('st').textContent=(e==429?'('+U('busy')+') ':'(AI didn’t respond'+(window._aiErr?': '+window._aiErr:'')+'. Used basic mode.) ')+$('st').textContent}
 finally{BUSY=false;$('go').disabled=false}}
 
 /* Poster image (for saving and sharing) */
@@ -288,13 +344,14 @@ async function sharePoster(){const c=await posterCanvas(),p=S.pos,msg=p.h+'\n'+p
 function stm(){if(!S.stmt)return'';const n=S.stmt,c=S.cust.find(c=>c.n==n)||{},m=`${S.shop}, ${n}\n`+S.led.filter(e=>e.c==n).slice(-5).map(e=>`₹${e.a} ${e.i||''}`).join('\n')+`\n${U('balance')}: ₹${bal(n)}`;return`<div class="card"><h3>${n}</h3><pre style="white-space:pre-wrap;margin:0 0 8px;font:inherit">${m}</pre><a class="wa" target="_blank" rel="noopener" href="${wa(c.p,m)}">WhatsApp</a></div>`}
 function sgb(){const g=sug(),rows=[...g.more.map(t=>'⬆️ '+t[1]),...g.less.map(t=>'⬇️ '+t[1])].map(t=>`<div class="row"><span>${t}</span></div>`).join('')+g.off.map(o=>`<div class="row"><span>🏷️ ${o[0]}: ${o[1]} ${U('expSoon')}</span><button class="chip" onclick="go('Offer 15% off on ${o[0]} till Sunday')">${U('makeOffer')}</button></div>`).join('');return`<div class="card"><h3>${U('sugg')}</h3>${rows||`<span class="ex">${U('nothing')}</span>`}</div>`}
 function bn(){let h='';const y=+TD.slice(0,4),mo=+TD.slice(5,7),dd=+TD.slice(8),dm=new Date(y,mo,0).getDate(),tot=S.cust.reduce((s,c)=>s+bal(c.n),0),k=S.cust.filter(c=>bal(c.n)>0).length;
-if(SC){const L=(SC.kind=='ledger'?SC.people:SC.items)||[];h+=`<div class="card" style="border-color:var(--acc)"><h3>${U('readPhoto')}</h3>${L.slice(0,12).map(i=>`<div class="row"><span>${cl(i.name||'?')}</span><b>${SC.kind=='ledger'?'₹'+(+i.amount||0):(+i.qty||0)}</b></div>`).join('')||`<span class="ex">${U('noDoc')}</span>`}<p class="ex">${U('checkFirst')}</p><button class="chip" style="padding:8px 14px" onclick="applyScan()">${U('addThese')}</button> <button class="chip s" style="padding:8px 14px" onclick="SC=null;render()">${U('discard')}</button></div>`}
+if(SC){const L=(SC.kind=='ledger'?SC.people:SC.items)||[];h+=`<div class="card" style="border-color:var(--acc)"><h3>📷 ${U('readPhoto')}${SC.kind=='batch'?': '+U('stockIn'):SC.kind=='sale'?': '+U('soldOut'):''}</h3>${L.slice(0,12).map(i=>`<div class="row"><span>${cl(i.name||'?')}</span><b>${SC.kind=='ledger'?'₹'+(+i.amount||0):(+i.qty||0)}</b></div>`).join('')||`<span class="ex">${U('noDoc')}</span>`}<p class="ex">${U('checkFirst')}</p><button class="chip" style="padding:8px 14px" onclick="applyScan()">${U('addThese')}</button> <button class="chip s" style="padding:8px 14px" onclick="SC=null;render()">${U('discard')}</button></div>`}
 if(S.note)h+=`<div class="card" style="border-color:var(--acc)">🔔 ${S.note}</div>`;
 if(dd>=dm-2&&tot>0&&tb=='home')h+=`<div class="card" style="border-color:var(--acc)">🔔 ${U('monthEnd')}: ₹${tot} ${U('pending')} (${k} ${U('cust')}). <button class="chip" onclick="S.rem=0;tb='dues';render()">${U('sendRem')}</button></div>`;return h}
-function applyScan(){const r=SC;if(!r)return;let m=0;
+function applyScan(){const r=SC;if(!r)return;let m=0;const dd=e=>{const t=Date.parse(e||'');return isNaN(t)?0:Math.round((t-Date.parse(TD))/864e5)};
 if(r.kind=='ledger'){(r.people||[]).forEach(p=>{const nx=cl(p.name),a=+p.amount;if(!nx||!(a>0))return;const k=fc(nx);if(!k)S.cust.push({n:nx,p:'',k:''});add({c:k?k.n:nx,a,i:'from ledger photo'},'led');m++})}
-else{(r.items||[]).forEach(i=>{const q=+i.qty;if(!cl(i.name)||!(q>0))return;let s=itm(i.name);if(!s){s={n:cl(i.name),q:0,t:5,d:0,sold:0,sd:20,e:''};S.stock.push(s)}if(r.kind=='stock')s.q=q;else s.q+=q;m++});
-if(r.kind=='bill'){const t=(r.items||[]).reduce((a,i)=>a+(+i.amount||0),0);if(t>0)add({k:'buy',a:t,note:cl(r.supplier)||'Bill',cr:0},'tx')}}
+else if(r.kind=='sale'){let tot=+r.total||0,sum=0;(r.items||[]).forEach(i=>{const q=+i.qty;sum+=+i.amount||0;if(!cl(i.name)||!(q>0))return;const s=itm(i.name);if(s){s.q=Math.max(0,s.q-q);s.d=0;s.sold=(s.sold||0)+q}S.mv.push({k:'out',n:s?s.n:cl(i.name),q,d:TD,src:'photo'});m++});tot=tot||sum;if(tot>0)add({k:'sale',a:tot,m:/upi|online|gpay|phonepe|paytm/i.test(r.payment_mode||'')?'UPI':'Cash'},'tx');S.stab='out'}
+else{(r.items||[]).forEach(i=>{const q=+i.qty;if(!cl(i.name)||!(q>0))return;let s=itm(i.name);if(!s){s={n:cl(i.name),q:0,t:5,d:0,sold:0,sd:20,e:''};S.stock.push(s)}const ex=dd(i.expiry);if(r.kind=='stock')s.q=q;else s.q+=q;if(ex>0)s.e=ad(ex);if(r.kind!='stock')S.mv.push({k:'in',n:s.n,q,d:TD,src:'photo',e:ex>0?s.e:''});m++});
+if(r.kind=='bill'){const t=(r.items||[]).reduce((a,i)=>a+(+i.amount||0),0);if(t>0)add({k:'buy',a:t,note:cl(r.supplier)||'Bill',cr:0},'tx')}S.stab='in'}
 SC=null;save();tb=r.kind=='ledger'?'dues':'stock';render();say(`${U('added')}: ${m}`,1)}
 function promo(){const p=S.pos;if(!p)return`<div class="card">${U('sayOffer')}</div><div class="tpl">${TPK.map(k=>sw(k,0)).join('')}</div>`;
 const t=TP[p.t]||TP.classic,pt=(k,inner)=>`<div class="pz-part${S.sel==k?' sel':''}" onclick="S.sel='${k}';render();say(U('editing'))">${inner}</div>`,msg=p.h+'\n'+p.l+'\n'+p.f,fr=t.frame?`box-shadow:inset 0 0 0 ${p.t=='minimal'?9:8}px ${t.bg},inset 0 0 0 ${p.t=='minimal'?14:10}px ${t.frame};`:'';
@@ -317,20 +374,23 @@ const cs=S.cust.map(c=>({...c,b:bal(c.n)})).sort((a,b)=>b.b-a.b),tot=cs.reduce((
 if(tb=='home'){const Q=[['qWho','Who owes the most?'],['qLow','What is running low?'],['qProfit','Today’s profit?'],['qBest','Which item sells most?']];
 v.innerHTML=`<div class="tiles"><button class="tile" onclick="tab('promo')">🏷️<b>${S.pos?'1':'0'}</b><span>${U('promo')}</span></button><button class="tile" onclick="tab('dues')">💰<b>₹${tot}</b><span>${U('dues')}</span></button><button class="tile" onclick="tab('stock')">📦<b>${low}</b><span>${U('stock')}: ${U('low')}</span></button><button class="tile" onclick="tab('cust')">👥<b>${S.cust.length}</b><span>${U('cust')}</span></button></div>
 <div class="card"><h3>${U('ask')}</h3>${S.qa?`<p style="margin:0 0 8px"><b>${S.qa.q}</b><br>${S.qa.a}</p>`:''}<div style="display:flex;flex-wrap:wrap;gap:6px">${Q.map(q=>`<button class="chip s" style="padding:6px 12px" onclick="go(AI?this.textContent:'${q[1].replace(/'/g,"\\'")}')">${U(q[0])}</button>`).join('')}</div></div>
-<p class="ex"><b>${U('try')}:</b> “Ambasta bhaiya ne aaj 600 ka maal liya, 50 purane udhaar me kaat do” · “Ramesh, 450 udhaar, atta” · “Diwali offer 10% off on oil and atta” · “Happy Diwali wishes” · “Cash sale 800” · “Paid electricity 600” · “Remind everyone who owes more than 500” · “Received 10 atta” · “What should I order today?” · “Today’s summary” · “Undo”</p>`}
+<p class="ex"><b>${U('try')}:</b> “Ambasta bhaiya ne aaj 600 ka maal liya, 50 purane udhaar me kaat do” · “Ramesh, 450 udhaar, atta” · “Ramesh returned 200” · “Lakshmi ne 500 wapas diye” · “Diwali offer 10% off on oil and atta” · “Happy Diwali wishes” · “Cash sale 800” · “Paid electricity 600” · “Remind everyone who owes more than 500” · “Received 10 atta” · “What should I order today?” · “Today’s summary” · “Undo”</p>`}
 if(tb=='promo')v.innerHTML=promo();
 if(tb=='dues')v.innerHTML=stm()+`<div class="card"><h3>${U('dues')}${S.rem!=null?' &gt; ₹'+S.rem:''}</h3>${cs.map(c=>`<div class="row"><span>${c.n}${c.k?' <small class="ex">'+c.k+'</small>':''}</span><b>₹${c.b}</b>${c.b>0&&(S.rem==null||c.b>S.rem)?`<a class="wa" target="_blank" rel="noopener" href="${wa(c.p,rem(c.n,c.b))}">${U('remind')}</a>`:'<span></span>'}</div>`).join('')}</div><div class="card"><h3>${U('latest')}</h3>${S.led.slice(-5).reverse().map(e=>`<div class="row"><span>${e.c} <small class="ex">${e.i}</small></span><b>₹${e.a}</b></div>`).join('')}</div>`;
 if(tb=='book'){const r=rep(),pe={};S.tx.forEach(e=>{if(e.k=='buy'&&e.cr)pe[e.note]=(pe[e.note]||0)+e.a;if(e.k=='sp')pe[e.note]=(pe[e.note]||0)-e.a});
 const P=[['t',U('today')],['w',U('d7')],['m',U('d30')]],R=(a,b,c)=>`<div class="row"><span>${a}${c?` <small class="ex">${c}</small>`:''}</span><b>${b}</b></div>`;
 const day=[...r.t.map(e=>[e.k=='sale'?`${U('sales')} (${e.m=='UPI'?'UPI':U('cash')})`:e.k=='exp'?U(e.note):e.k=='buy'?`${U('purchase')}: ${e.note}`:`${e.note}: ${U('paid')}`,(e.k=='sale'?'+':'−')+'₹'+e.a]),...r.l.map(e=>[`${e.c} (${e.a<0?U('paid'):U('dues')})`,(e.a<0?'+':'')+'₹'+Math.abs(e.a)])];
 v.innerHTML=`<div class="row" style="border:0">${P.map(p=>`<button class="chip${S.per==p[0]?'':' s'}" style="padding:8px 14px" onclick="S.per='${p[0]}';save();render()">${p[1]}</button>`).join('')}</div><div class="card">${R(U('sales'),'₹'+r.s,`${U('cash')} ₹${r.cash}, UPI ₹${r.upi}, ${U('dues')} ₹${r.cr}`)}${R(U('moneyIn'),'₹'+(r.cash+r.upi+r.pay),`${U('dues')} ${U('paid')} ₹${r.pay}`)}${R(U('expenses'),'₹'+r.ex)}${R(U('purchases'),'₹'+r.by)}${R(U('net'),'₹'+(r.s-r.e))}</div><div class="card"><h3>${U('payable')}</h3>${Object.keys(pe).map(k=>R(k,'₹'+pe[k])).join('')||`<span class="ex">${U('none')}</span>`}</div><div class="card"><h3>${U('daybook')}</h3>${day.map(d=>R(d[0],d[1])).join('')||`<span class="ex">${U('noEntries')}</span>`}</div>`}
-if(tb=='stock')v.innerHTML=sgb()+`<div class="card">${S.stock.map(s=>`<div class="row"><span>${s.n}</span><span>${s.q}${s.q<s.t?` <span class="chip">${U('low')}</span>`:''}${s.d>=14?` <span class="chip s">${U('slow')}</span>`:''}${dl(s)<7?` <span class="chip">${U('fast')}</span>`:''}</span></div>`).join('')}</div>`;
+if(tb=='stock'){const st=S.stab=='out'?'out':'in',mv=(S.mv||[]).filter(m=>m.k==st).slice(-8).reverse();
+v.innerHTML=`<div class="seg"><button class="${st=='in'?'on':''}" onclick="S.stab='in';save();render()">📥 ${U('stockIn')}</button><button class="${st=='out'?'on':''}" onclick="S.stab='out';save();render()">📤 ${U('soldOut')}</button></div>
+<div class="card"><button class="btn" style="width:100%" onclick="PH='${st=='in'?'batch':'sale'}';$('pf').click()">📷 ${U(st=='in'?'photoBatch':'photoInv')}</button><p class="ex" style="margin:8px 0 0">${U(st=='in'?'inHint':'outHint')}</p>
+<h3 style="margin-top:12px">${U(st=='in'?'recentIn':'recentOut')}</h3>${mv.map(m=>`<div class="row"><span>${m.src=='photo'?'📷':'🎤'} ${m.n}${m.e?` <small class="ex">⏳ ${m.e}</small>`:''}</span><b>${st=='in'?'+':'−'}${m.q}</b></div>`).join('')||`<span class="ex">${U('noEntries')}</span>`}</div>`+sgb()+`<div class="card"><h3>${U('allItems')}</h3>${S.stock.map(s=>`<div class="row"><span>${s.n}</span><span>${s.q}${s.q<s.t?` <span class="chip">${U('low')}</span>`:''}${s.d>=14?` <span class="chip s">${U('slow')}</span>`:''}${dl(s)<7?` <span class="chip">${U('fast')}</span>`:''}</span></div>`).join('')}</div>`}
 if(tb=='cust')v.innerHTML=`<div class="card">${cs.map(c=>`<div class="row"><span>${c.n}${c.k?' ('+c.k+')':''}<br><small class="ex">${c.p||U('noNum')}</small></span><b>₹${c.b}</b></div>`).join('')}</div>`}
 
 async function shrink(f){const u=URL.createObjectURL(f),im=new Image();await new Promise((ok,no)=>{im.onload=ok;im.onerror=no;im.src=u});const k=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);return{media_type:'image/jpeg',data:c.toDataURL('image/jpeg',.85).split(',')[1]}}
-$('cam').onclick=()=>$('pf').click();
+$('cam').onclick=()=>{PH='';$('pf').click()};
 $('pf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(!AI)return say('Key not set. '+U('photoAI'));
-say(U('reading'));try{const r=await fetch('api/read-photo',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(await shrink(f))});if(r.status==429)return say(U('busy'));if(!r.ok)throw 0;SC=await r.json();say(SC&&SC.kind&&SC.kind!='other'?U('checkPhoto'):U('noDoc'));render()}catch(x){say(U('photoFail'))}};
+say(U('reading'));try{const r=await fetch('api/read-photo',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...(await shrink(f)),hint:PH})});if(r.status==429)return say(U('busy'));if(!r.ok)throw 0;SC=await r.json();say(SC&&SC.kind&&SC.kind!='other'?U('checkPhoto'):U('noDoc'));render()}catch(x){say(U('photoFail'))}};
 $('mic').onclick=listen;$('go').onclick=()=>go();$('tx').onkeydown=e=>{if(e.key=='Enter')go()};$('lg').onchange=e=>pick(+e.target.value);render();
 fetch('api/understand').then(r=>r.ok?r.json():null).then(d=>{AI=!!(d&&d.ai);badge()}).catch(()=>{});
 </script></body></html>

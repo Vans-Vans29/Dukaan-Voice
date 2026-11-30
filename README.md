@@ -39,6 +39,7 @@ node server.js          # Node 18 or newer, no npm install needed
 | `ANTHROPIC_API_KEY` | (not set) | Alternative AI provider (Claude) |
 | `ANTHROPIC_MODEL` | `claude-haiku-5-5` | Claude model for spoken commands |
 | `ANTHROPIC_PHOTO_MODEL` | `claude-sonnet-5-5` | Claude model for reading photos |
+| `AI_TIMEOUT_MS` | `12000` | Give up on the AI after this long and use basic mode |
 | `RATE_LIMIT` | `40` | AI calls per visitor per 10 minutes (best effort) |
 | `PORT` | `3000` | Port for `server.js` |
 
@@ -56,14 +57,15 @@ With AI on, any phrasing in any of the 10 supported languages works, for example
 - "Is mahine ka munafa kitna hua?" (answered from the shop's own data)
 - 📷 a photo of a supplier bill, shelf, or handwritten udhaar page
 
-Without a key, use keyword phrasing such as "Ramesh 450 udhaar atta", "Cash sale 800", "Paid electricity 600", "Diwali offer 10% off on oil", "Received 10 atta", "What should I order today?", "Undo".
+Without a key, keyword mode understands short commands in all 10 languages: a customer name, an amount and a keyword. For example "Ramesh 450 udhaar atta", "Ramesh returned 200" / "रमेश ने 200 वापस किए" / "ரமேஷ் 200 திருப்பி கொடுத்தார்", "Settle Ramesh", "Cash sale 800", "Paid electricity 600", "Diwali offer 10% off on oil", "Received 10 atta", "Sold 5 sugar", "What should I order today?", "Undo". Customer names are matched across scripts (रमेश, ரமேஷ், రమేష్ and ਰਮੇਸ਼ all match Ramesh).
 
 ## How it works
 
 - **Voice in:** the browser's speech recognition (Web Speech API) in Hindi, English, Tamil, Telugu, Kannada, Malayalam, Marathi, Bengali, Gujarati or Punjabi. Chrome works best.
 - **Understanding:** the transcript and a small summary of the shop's data go to `api/understand.js`, which asks the AI (Gemini or Claude) to turn it into structured actions such as udhaar, payment, sale, expense, stock in, offer or answer. The app carries them out and reads the result back aloud.
 - **Fallback:** with no key, or if the AI can't be reached, built-in keyword rules take over.
-- **Photos:** `api/read-photo.js` reads bills, shelf photos and ledger pages; results are shown for the owner to approve before anything is saved.
+- **Stock in and Sold:** the Stock tab has two sections. *Stock in* takes a photo of a delivered batch (adds quantities and any printed expiry date); *Sold* takes a photo of a sales invoice (reduces stock and records the sale). Both also work by voice, and each keeps a recent log marked 📷 (photo) or 🎤 (voice).
+- **Photos:** `api/read-photo.js` reads batches, sales invoices, supplier bills, shelf photos and udhaar pages; results are shown for the owner to approve before anything is saved.
 - **Posters:** five designs (Festive, Sale, Fresh, Shop sign, Simple); tap any part to change it by voice; share as an image, save as PNG, print, or send to each customer on WhatsApp.
 - **Languages:** choosing a language switches the speech recognition, the read-back voice, generated messages and posters, and the whole interface.
 - **Data** stays in the browser (localStorage). No login, no database. Demo data is pre-loaded.
