@@ -316,8 +316,8 @@ return{shop:S.shop,date:TD,poster_on_screen:S.pos?{headline:S.pos.h,design:S.pos
 async function go(x){x=(x||$('tx').value).trim();if(!x||BUSY)return;$('tx').value=x;
 if(!AI||(S.sel&&tb=='promo'&&S.pos))return kw(x);
 BUSY=true;$('go').disabled=true;say(U('understanding'));
-try{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),15000);let r;try{r=await fetch('api/understand',{method:'POST',signal:ac.signal,headers:{'content-type':'application/json'},body:JSON.stringify({text:x,lang:NM[S.lang],snapshot:snap()})})}catch(err){window._aiErr='took too long';throw 0}finally{clearTimeout(tm)}
-if(!r.ok){try{const j=await r.json();window._aiErr=String(j.detail||j.message||j.error||r.status).slice(0,90)}catch(_){window._aiErr=String(r.status)}throw r.status}window._aiErr='';const d=await r.json(),acts=(d.actions||[]).slice(0,5);if(!acts.length)throw 0;
+try{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),22000);let r;try{r=await fetch('api/understand',{method:'POST',signal:ac.signal,headers:{'content-type':'application/json'},body:JSON.stringify({text:x,lang:NM[S.lang],snapshot:snap()})})}catch(err){window._aiErr='took too long';throw 0}finally{clearTimeout(tm)}
+if(!r.ok){try{const j=await r.json();window._aiErr=/503|429|demand|busy|took too long/i.test(String(j.detail||''))?'AI is busy right now, try again in a minute':String(j.detail||j.message||j.error||r.status).slice(0,90)}catch(_){window._aiErr=String(r.status)}throw r.status}window._aiErr='';const d=await r.json(),acts=(d.actions||[]).slice(0,5);if(!acts.length)throw 0;
 S.stmt=null;S.note='';const m=acts.map(a=>run(a,x)).filter(Boolean);save();render();say(m.join(' ')||U('notSure'),1)}
 catch(e){kw(x);console.warn('AI error',e,window._aiErr||'');$('st').textContent=(e==429?'('+U('busy')+') ':'(AI didn’t respond'+(window._aiErr?': '+window._aiErr:'')+'. Used basic mode.) ')+$('st').textContent}
 finally{BUSY=false;$('go').disabled=false}}

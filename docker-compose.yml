@@ -13,5 +13,6 @@ services:
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
       ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-haiku-5-5}
       ANTHROPIC_PHOTO_MODEL: ${ANTHROPIC_PHOTO_MODEL:-claude-sonnet-5-5}
-      AI_TIMEOUT_MS: ${AI_TIMEOUT_MS:-12000}
+      AI_TIMEOUT_MS: ${AI_TIMEOUT_MS:-9000}
+      GEMINI_FALLBACK_MODELS: ${GEMINI_FALLBACK_MODELS:-gemini-flash-lite-latest,gemini-flash-latest}
       RATE_LIMIT: ${RATE_LIMIT:-40}

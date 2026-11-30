@@ -39,7 +39,8 @@ node server.js          # Node 18 or newer, no npm install needed
 | `ANTHROPIC_API_KEY` | (not set) | Alternative AI provider (Claude) |
 | `ANTHROPIC_MODEL` | `claude-haiku-5-5` | Claude model for spoken commands |
 | `ANTHROPIC_PHOTO_MODEL` | `claude-sonnet-5-5` | Claude model for reading photos |
-| `AI_TIMEOUT_MS` | `12000` | Give up on the AI after this long and use basic mode |
+| `GEMINI_FALLBACK_MODELS` | `gemini-flash-lite-latest,gemini-flash-latest` | Models tried in order if the first is busy |
+| `AI_TIMEOUT_MS` | `9000` | Give up on each AI attempt after this long |
 | `RATE_LIMIT` | `40` | AI calls per visitor per 10 minutes (best effort) |
 | `PORT` | `3000` | Port for `server.js` |
 
