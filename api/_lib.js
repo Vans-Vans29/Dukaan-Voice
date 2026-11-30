@@ -64,8 +64,9 @@ export async function callAI({ kind, system, content, tool, maxTokens = 1024 }) 
 
   if (p === 'gemini') {
     const model = process.env.GEMINI_MODEL || 'gemini-flash-latest';
-    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+    const req = (thinkingOff) => fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
       method: 'POST',
+      signal: AbortSignal.timeout(Number(process.env.AI_TIMEOUT_MS || 12000)),
       headers: { 'content-type': 'application/json', 'x-goog-api-key': real(process.env.GEMINI_API_KEY) },
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: system }] },
@@ -80,15 +81,30 @@ export async function callAI({ kind, system, content, tool, maxTokens = 1024 }) 
           responseSchema: toGemini(tool.input_schema),
           maxOutputTokens: maxTokens,
           temperature: 0.2,
+          // Skip the model's internal "thinking" step: much faster for short commands.
+          ...(thinkingOff ? { thinkingConfig: { thinkingBudget: 0 } } : {}),
         },
       }),
     });
+    let r;
+    try {
+      r = await req(true);
+      // Some models don't accept the thinking setting; retry once without it.
+      if (r.status === 400) {
+        const t = await r.text();
+        if (/thinking/i.test(t)) r = await req(false);
+        else throw Object.assign(new Error(`Gemini API 400: ${t.slice(0, 300)}`), { status: 400 });
+      }
+    } catch (e) {
+      if (e.name === 'TimeoutError' || e.name === 'AbortError') throw Object.assign(new Error('Gemini took too long to answer'), { status: 504 });
+      throw e;
+    }
     if (!r.ok) {
       const t = await r.text();
       throw Object.assign(new Error(`Gemini API ${r.status}: ${t.slice(0, 300)}`), { status: r.status });
     }
     const d = await r.json();
-    const text = (d.candidates?.[0]?.content?.parts || []).map((x) => x.text || '').join('');
+    const text = (d.candidates?.[0]?.content?.parts || []).filter((x) => !x.thought).map((x) => x.text || '').join('');
     try {
       return JSON.parse(text.replace(/```json|```/g, '').trim());
     } catch {
@@ -102,6 +118,7 @@ export async function callAI({ kind, system, content, tool, maxTokens = 1024 }) 
     : process.env.ANTHROPIC_MODEL || 'claude-haiku-5-5';
   const r = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
+    signal: AbortSignal.timeout(Number(process.env.AI_TIMEOUT_MS || 12000)),
     headers: {
       'content-type': 'application/json',
       'x-api-key': real(process.env.ANTHROPIC_API_KEY),

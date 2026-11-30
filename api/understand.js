@@ -108,6 +108,6 @@ export default async function handler(req, res) {
     return res.status(200).json({ actions });
   } catch (e) {
     console.error(e);
-    return res.status(502).json({ error: 'ai_failed' });
+    return res.status(502).json({ error: 'ai_failed', detail: String(e.message || '').slice(0, 160) });
   }
 }
