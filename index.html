@@ -237,7 +237,7 @@ case'offer':case'greeting':{const g=a.action=='greeting';S.pos={h:cx(a.headline,
 case'poster_design':{if(!S.pos)return U('sayOffer');if(TPK.includes(a.template))S.pos.t=a.template;tb='promo';return U('updated')}
 case'answer':{const t=cx(a.text,400);if(!t)return'';S.qa={q:cx(x,120),a:t};tb='home';return t}
 case'undo':{const k=S.log.pop();if(k)(k=='tx'?S.tx:S.led).pop();tb='book';return k?U('undone'):U('nothingUndo')}
-default:return cx(a.text,200)||U('notSure')}}
+default:return''}}
 
 /* Keyword mode: used when AI is off or unreachable */
 
@@ -306,6 +306,7 @@ else if(n&&h(KW.sale)&&!h(KW.offer))a={action:'sale',amount:n,mode:h(KW.upi)?'up
 else if(n&&h(KW.udhaar)){const cu=C(),name=cu?cu.n:x.split(/\s+/)[0].replace(/[,.]/g,''),km=x.split(String(n))[0].split(/\s+/).slice(1).join(' ').replace(/\b(ji|from|of|near|ne)\b|जी/gi,'').replace(/[,.]/g,'').trim();let it=x.split(String(n)).slice(1).join('');KW.udhaar.forEach(w=>it=it.split(w).join('').split(w.toLowerCase()).join(''));it=it.replace(/^[\s,.-]+|[\s,.-]+$/g,'');a={action:'udhaar',customer:name,identifier:cu?'':km,amount:n,items:it}}
 else if(h(KW.greet)){const f=FEST.find(w=>l.includes(w.toLowerCase()));a={action:'greeting',headline:f?`Happy ${f}!`:'',template:'festive'}}
 else if(h(KW.offer))a={action:'offer',headline:x,template:h(KW.fresh)?'fresh':'sale'};
+else if(n&&C())a={action:'udhaar',customer:C().n,amount:n,items:''};
 else a={action:'unknown'};
 S.stmt=null;S.note='';const m=run(a,x);save();render();say(m||U('notSure'),1)}
 
@@ -313,12 +314,34 @@ S.stmt=null;S.note='';const m=run(a,x);save();render();say(m||U('notSure'),1)}
 function snap(){const per=S.per,R={};[['today','t'],['week','w'],['month','m']].forEach(([k,p])=>{S.per=p;const r=rep();R[k]={sales:r.s,cash:r.cash,upi:r.upi,udhaar_given:r.cr,dues_collected:r.pay,expenses:r.ex,stock_purchases:r.by,net_profit_estimate:r.s-r.e}});S.per=per;
 const sp={};S.tx.forEach(e=>{if(e.k=='buy'&&e.cr)sp[e.note]=(sp[e.note]||0)+e.a;if(e.k=='sp')sp[e.note]=(sp[e.note]||0)-e.a});
 return{shop:S.shop,date:TD,poster_on_screen:S.pos?{headline:S.pos.h,design:S.pos.t}:null,customers:S.cust.slice(0,80).map(c=>({name:c.n,id:c.k||undefined,dues:bal(c.n)})),stock:S.stock.slice(0,80).map(s=>({item:s.n,in_stock:s.q,low_below:s.t,sold_recently:s.sold||0,days_since_last_sale:s.d,days_left_est:Math.round(dl(s)),expires_in_days:s.e?Math.floor((new Date(s.e)-new Date(TD))/864e5):undefined})),reports:R,supplier_payable:sp,latest_udhaar:S.led.slice(-10).map(e=>({customer:e.c,amount:e.a,items:e.i,date:e.d}))}}
+const NUMF=['amount','qty','paid_toward_dues','min_amount','expiry_days'],ALIAS={payment:'customer_payment',paid:'customer_payment',pay:'customer_payment',returned:'customer_payment',return:'customer_payment',repay:'customer_payment',repayment:'customer_payment',dues_paid:'customer_payment',payment_received:'customer_payment',customer_paid:'customer_payment',settle_dues:'settle',clear:'settle',clear_dues:'settle',settlement:'settle',credit:'udhaar',udhar:'udhaar',add_udhaar:'udhaar',credit_sale:'udhaar',purchase:'customer_purchase',cash_sale:'sale',add_sale:'sale',add_expense:'expense',stock_received:'stock_in',received:'stock_in',restock:'stock_in',sold:'stock_sold',reminder:'remind',send_reminder:'remind',summary:'report',question:'answer',greet:'greeting',poster:'offer',promotion:'offer'};
+const KNOWN=['udhaar','customer_payment','customer_purchase','settle','sale','expense','supplier_purchase','supplier_payment','stock_in','stock_sold','reorder','remind','statement','report','offer','greeting','poster_design','answer','undo','unknown'];
+function fuzzy(k,o){const t=k+' ',has=(...w)=>w.some(x=>t.includes(x));
+if(has('settle','clear'))return'settle';
+if(has('supplier','wholesal','vendor'))return has('pay','paid')?'supplier_payment':'supplier_purchase';
+if(has('pay','return','repaid','repay','collect','receive_due','received_due'))return'customer_payment';
+if(has('udhaar','udhar','credit','due','loan','owe','khata','lend'))return'udhaar';
+if(has('stock_in','restock','receive','arriv','inward','delivery'))return'stock_in';
+if(has('sold','stock_out','outward'))return o.item?'stock_sold':'sale';
+if(has('sale','sell'))return o.item&&!o.amount?'stock_sold':'sale';
+if(has('expense','spend','spent','cost','bill_paid'))return'expense';
+if(has('purchase','bought','buy'))return o.customer?'customer_purchase':'supplier_purchase';
+if(has('remind'))return'remind';if(has('reorder','order'))return'reorder';
+if(has('statement','ledger'))return'statement';if(has('report','summary','profit','hisab'))return'report';
+if(has('greet','wish','festival'))return'greeting';if(has('offer','poster','promo','discount','advert'))return'offer';
+if(has('design','template','colour','color'))return'poster_design';
+if(has('answer','question','query','ask','info'))return'answer';if(has('undo','delete','cancel'))return'undo';
+return'unknown'}
+const num=v=>{if(typeof v=='number')return v;const m=String(v==null?'':v).replace(/,/g,'').match(/\d+(\.\d+)?/);return m?+m[0]:0};
+function normActs(d){let a=Array.isArray(d)?d:Array.isArray(d&&d.actions)?d.actions:d&&(d.action||d.type)?[d]:[];
+return a.filter(o=>o&&typeof o=='object').map(o=>{const n={...o};let k=String(o.action||o.type||o.intent||'').toLowerCase().trim().replace(/[\s-]+/g,'_');n.action=ALIAS[k]||(KNOWN.includes(k)?k:fuzzy(k,o));
+if(n.customer==null)n.customer=o.customer_name||o.name||o.person;if(n.amount==null)n.amount=o.amount_paid??o.paid??o.value??o.price??o.total;NUMF.forEach(f=>{if(n[f]!=null)n[f]=num(n[f])});return n}).slice(0,5)}
 async function go(x){x=(x||$('tx').value).trim();if(!x||BUSY)return;$('tx').value=x;
 if(!AI||(S.sel&&tb=='promo'&&S.pos))return kw(x);
 BUSY=true;$('go').disabled=true;say(U('understanding'));
 try{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),22000);let r;try{r=await fetch('api/understand',{method:'POST',signal:ac.signal,headers:{'content-type':'application/json'},body:JSON.stringify({text:x,lang:NM[S.lang],snapshot:snap()})})}catch(err){window._aiErr='took too long';throw 0}finally{clearTimeout(tm)}
-if(!r.ok){try{const j=await r.json();window._aiErr=/503|429|demand|busy|took too long/i.test(String(j.detail||''))?'AI is busy right now, try again in a minute':String(j.detail||j.message||j.error||r.status).slice(0,90)}catch(_){window._aiErr=String(r.status)}throw r.status}window._aiErr='';const d=await r.json(),acts=(d.actions||[]).slice(0,5);if(!acts.length)throw 0;
-S.stmt=null;S.note='';const m=acts.map(a=>run(a,x)).filter(Boolean);save();render();say(m.join(' ')||U('notSure'),1)}
+if(!r.ok){try{const j=await r.json();window._aiErr=/503|429|demand|busy|took too long/i.test(String(j.detail||''))?'AI is busy right now, try again in a minute':String(j.detail||j.message||j.error||r.status).slice(0,90)}catch(_){window._aiErr=String(r.status)}throw r.status}window._aiErr='';const d=await r.json(),acts=normActs(d);if(!acts.length){window._aiErr='unclear answer';throw 0}
+S.stmt=null;S.note='';const snap0=JSON.stringify(S),m=acts.filter(a=>a.action!='unknown').map(a=>run(a,x)).filter(Boolean);if(!m.length){Object.assign(S,JSON.parse(snap0));return kw(x)}save();render();say(m.join(' '),1)}
 catch(e){kw(x);console.warn('AI error',e,window._aiErr||'');$('st').textContent=(e==429?'('+U('busy')+') ':'(AI didn’t respond'+(window._aiErr?': '+window._aiErr:'')+'. Used basic mode.) ')+$('st').textContent}
 finally{BUSY=false;$('go').disabled=false}}
 
