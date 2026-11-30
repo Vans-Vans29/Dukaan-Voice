@@ -79,6 +79,8 @@ What each action means:
 - undo: remove the last entry.
 - unknown: you can't tell what they want, or an amount needed for a money action is missing. text is a short request to say it again, in ${lang}.
 
+Use ONLY the action names listed above, spelled exactly as written. If the owner says just a customer name and an amount (for example "Ramesh 450" or "Ramesh 450 Gurgaon"), that is udhaar; an extra word such as a place or surname goes in identifier.
+
 Never invent amounts, quantities or names that were not said. Use more than one action only when the owner clearly described separate things.`;
 
 export default async function handler(req, res) {
@@ -104,7 +106,9 @@ export default async function handler(req, res) {
       tool: TOOL,
       maxTokens: 800,
     });
-    const actions = Array.isArray(out.actions) ? out.actions.slice(0, 5) : [];
+    // Accept {actions:[...]}, a bare list, or a single action object.
+    const list = Array.isArray(out) ? out : Array.isArray(out?.actions) ? out.actions : out && (out.action || out.type) ? [out] : [];
+    const actions = list.slice(0, 5);
     return res.status(200).json({ actions });
   } catch (e) {
     console.error(e);
